@@ -29,6 +29,11 @@
     allowedUDPPorts = [ 53317 ];
     allowedTCPPorts = [ 53317 ];
   };
+  sops.secrets."canaries/aws" = {
+    sopsFile = /${assets}/secrets/canaries.yaml;
+    mode = "440";
+    group = "users";
+  };
   systemd.enableEmergencyMode = false;
   hardware.graphics.enable = true;
   boot.supportedFilesystems = [ "ntfs" ];
