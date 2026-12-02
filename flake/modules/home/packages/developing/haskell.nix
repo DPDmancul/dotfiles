@@ -1,7 +1,7 @@
 { config, pkgs, lib, ... }:
 {
   home.packages = with pkgs; [
-    (haskellPackages.ghcWithPackages (pkgs: [ cabal-install ]))
+    (haskellPackages.ghcWithPackages (pkgs: with pkgs; [ cabal-install stack ]))
     haskell-language-server
   ];
   programs.neovim.plugins = with pkgs.vimPlugins; [
