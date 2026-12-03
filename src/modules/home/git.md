@@ -242,6 +242,8 @@ Could save from accidental upload of private keys, but better to keep always an 
 "id_dsa_*"
 "id_ed25519"
 "id_ed25519_*"
+"id_mldsa44"
+"id_mldsa44_*"
 "*.key"
 "*.pem"
 "*.pk"
