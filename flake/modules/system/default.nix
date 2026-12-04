@@ -54,6 +54,7 @@
       };
     };
   };
+  nix.buildLogRetention = "30d";
   nix.settings.auto-optimise-store = true;
   system.stateVersion = "21.11";
 }
