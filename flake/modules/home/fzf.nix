@@ -9,16 +9,20 @@
       defaultCommand = "fd";
 
       # CTRL-T
-      fileWidgetCommand = "fd --type f";
-      fileWidgetOptions = [
-        "--preview '${pkgs.fzf-preview}/bin/fzf-preview {}'" # TODO images
-      ];
+      fileWidget = {
+        command = "fd --type f";
+        options = [
+          "--preview '${pkgs.fzf-preview}/bin/fzf-preview {}'" # TODO images
+        ];
+      };
 
       # ALT-C
-      changeDirWidgetCommand = "fd --type d";
-      changeDirWidgetOptions = [
-        "--preview 'lsd --tree --color always --icon always --depth 2 {} | head -200'"
-      ];
+      changeDirWidget = {
+        command = "fd --type d";
+        options = [
+          "--preview 'lsd --tree --color always --icon always --depth 2 {} | head -200'"
+        ];
+      };
     };
   };
   # jb.nvim light theme

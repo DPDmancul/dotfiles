@@ -5,7 +5,7 @@
   ];
 
   home.packages = with pkgs; [
-    texlive.combined.scheme-full
+    texliveFull
     python3Packages.pygments
     textidote
   ];
