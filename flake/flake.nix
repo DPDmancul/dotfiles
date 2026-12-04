@@ -2,11 +2,11 @@
   description = "DPD- NixOs config";
 
   inputs = {
-    stable.url = github:nixos/nixpkgs/nixos-26.05;
-    unstable.url = github:nixos/nixpkgs/nixos-unstable;
+    stable.url = https://channels.nixos.org/nixos-26.11/nixexprs.tar.zst;
+    unstable.url = https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst;
     nixpkgs.follows = "stable";
     home-manager = {
-      url = github:nix-community/home-manager/release-26.05;
+      url = github:nix-community/home-manager/release-26.11;
       inputs.nixpkgs.follows = "nixpkgs";
     };
     disko = {
@@ -57,6 +57,18 @@
     rec {
       legacyPackages = forAllSystems (system:
         let
+          config = {
+            allowUnfreePredicate = pkg:
+              builtins.elem (nixpkgs.lib.getName pkg) [
+                "teamviewer"
+                "brscan4"
+                "brscan4-etc-files"
+                "brother-udev-rule-type1"
+              ];
+            permittedInsecurePackages = [
+              "rider-2026.2.4"
+            ];
+          };
           overlays = config: [
             # unstable, master and fallaback channels
             (self: super: {
@@ -67,23 +79,20 @@
           ] ++ import ./overlays;
         in
         import nixpkgs {
-          inherit system;
-          overlays = (overlays {}) ++ [
+          inherit system config;
+          overlays = (overlays config) ++ [
             (self: super: {
-              unfree = import nixpkgs {
-                inherit system;
-                overlays = (overlays { allowUnfree = true; });
-                config.allowUnfree = true;
-              };
+              unfree =
+                let
+                  unfreeConfig = config // { allowUnfree = true; };
+                in
+                import nixpkgs {
+                  inherit system;
+                  config = unfreeConfig;
+                  overlays = overlays unfreeConfig;
+                };
             })
           ];
-          config.allowUnfreePredicate = pkg:
-            builtins.elem (nixpkgs.lib.getName pkg) [
-              "teamviewer"
-              "brscan4"
-              "brscan4-etc-files"
-              "brother-udev-rule-type1"
-            ];
         }
       );
       nixosConfigurations = lib.genAttrs' machines (machine: {

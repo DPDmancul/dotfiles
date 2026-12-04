@@ -1,9 +1,5 @@
 { config, pkgs, assets, lib, ... }:
 {
-  boot = {
-    extraModulePackages = with config.boot.kernelPackages; [ rtl8821cu ];
-    kernelModules = [ "8821cu" ];
-  };
   sops.secrets."vpn/openvpn-credentials-nordvpn" = {};
 
   services.openvpn.servers = {

@@ -7,15 +7,6 @@
 }
 ```
 
-## WiFi key drivers
-
-```nix "PereBook/system/net" +=
-boot = {
-  extraModulePackages = with config.boot.kernelPackages; [ rtl8821cu ];
-  kernelModules = [ "8821cu" ];
-};
-```
-
 ## VPN
 
 ```nix "PereBook/system/net" +=

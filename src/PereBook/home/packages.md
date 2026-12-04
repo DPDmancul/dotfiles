@@ -43,7 +43,6 @@ pdfgrep
 
 ```nix "PereBook/home/packages-packages" +=
 calibre
-jmtpfs # For kindle
 ```
 
 ### Scan

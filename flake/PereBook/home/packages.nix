@@ -24,7 +24,6 @@
     qpdf
     pdfgrep
     calibre
-    jmtpfs # For kindle
     simple-scan
     audacity
     ardour

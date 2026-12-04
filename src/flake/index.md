@@ -44,8 +44,8 @@ Managing the config with flakes allows to pin source versions.
 ### Channels
 
 ```nix "flake-inputs" +=
-stable.url = github:nixos/nixpkgs/nixos-26.05;
-unstable.url = github:nixos/nixpkgs/nixos-unstable;
+stable.url = https://channels.nixos.org/nixos-26.11/nixexprs.tar.zst;
+unstable.url = https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst;
 nixpkgs.follows = "stable";
 ```
 
@@ -53,7 +53,7 @@ nixpkgs.follows = "stable";
 
 ```nix "flake-inputs" +=
 home-manager = {
-  url = github:nix-community/home-manager/release-26.05;
+  url = github:nix-community/home-manager/release-26.11;
   inputs.nixpkgs.follows = "nixpkgs";
 };
 disko = {
@@ -82,6 +82,15 @@ Moreover generate an unfree overlay which is identical to nixpkgs, but allows un
 ```nix "flake-outputs" +=
 legacyPackages = forAllSystems (system:
   let
+    config = {
+      allowUnfreePredicate = pkg:
+        builtins.elem (nixpkgs.lib.getName pkg) [
+          <<<unfree-extra>>>
+        ];
+      permittedInsecurePackages = [
+        "rider-2026.2.4"
+      ];
+    };
     overlays = config: [
       # unstable, master and fallaback channels
       (self: super: {
@@ -92,20 +101,20 @@ legacyPackages = forAllSystems (system:
     ] ++ import ./overlays;
   in
   import nixpkgs {
-    inherit system;
-    overlays = (overlays {}) ++ [
+    inherit system config;
+    overlays = (overlays config) ++ [
       (self: super: {
-        unfree = import nixpkgs {
-          inherit system;
-          overlays = (overlays { allowUnfree = true; });
-          config.allowUnfree = true;
-        };
+        unfree =
+          let
+            unfreeConfig = config // { allowUnfree = true; };
+          in
+          import nixpkgs {
+            inherit system;
+            config = unfreeConfig;
+            overlays = overlays unfreeConfig;
+          };
       })
     ];
-    config.allowUnfreePredicate = pkg:
-      builtins.elem (nixpkgs.lib.getName pkg) [
-        <<<unfree-extra>>>
-      ];
   }
 );
 ```

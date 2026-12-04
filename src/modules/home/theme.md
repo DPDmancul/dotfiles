@@ -47,6 +47,7 @@ home.sessionVariables.XDG_CURRENT_DESKTOP = "Gnome";
 
 ```nix "modules/home/theme" +=
 home.pointerCursor = {
+  enable = true;
   name = "Bibata-Modern-Classic";
   package = pkgs.bibata-cursors;
   size = 24;
