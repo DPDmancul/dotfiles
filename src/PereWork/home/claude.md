@@ -93,6 +93,7 @@ weekly_resets_at=$(echo "$input" | jq -r '.rate_limits.seven_day.resets_at // em
 model=$(echo "$input" | jq -r '.model.display_name // "Claude"')
 effort=$(echo "$input" | jq -r '.effort.level // empty')
 workspace=$(echo "$input" | jq -r '.workspace.current_dir // ""')
+context_usage=$(echo "$input" | jq -r '.context_window.used_percentage // ""')
 
 # Build status line parts
 parts=()
@@ -129,6 +130,10 @@ if [ -n "$weekly_used" ]; then
     fi
 
     parts+=("$part")
+fi
+
+if [ -n "$context_usage" ]; then
+  parts+=("Ctx: $context_usage%")
 fi
 
 # Join parts with " | "
