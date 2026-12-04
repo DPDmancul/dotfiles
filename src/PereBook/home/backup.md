@@ -45,12 +45,10 @@ in
     progress = true;
     statistics = true;
     verbosity = 1;
-    keep = {
-      daily = 7;
-      weekly = 4;
-      monthly = 6;
-      yearly = 1;
-    };
+    keep_daily = 7;
+    keep_weekly = 4;
+    keep_monthly = 6;
+    keep_yearly = 1;
     compression = "zstd";
     commands = [
       # do not execute if destination is unmounted
