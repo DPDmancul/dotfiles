@@ -12,7 +12,6 @@ test:
 
 update:
 	$(NIX) flake update
-	$(MAKE)
 
 optimise:
 	$(NIX) store optimise

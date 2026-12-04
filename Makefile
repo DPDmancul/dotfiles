@@ -31,13 +31,13 @@ remove-tangled:
 .delegate-%: $(BUILD)/Makefile
 	@cd $(BUILD) && $(MAKE) $*
 
-install test update: %: build .delegate-% ;
+install test: %: build .delegate-% ;
+update: update-claude .delegate-update ;
 
 .PHONY: update-claude
 update-claude:
 	BASE_URL="https://downloads.claude.ai/claude-code-releases"; \
 		curl -fsSL "$$BASE_URL/$$(curl -fsSL "$$BASE_URL/latest")/manifest.json" --output assets/claude-code.json
-	$(MAKE) install
 
 .DEFAULT:
 	@$(MAKE) .delegate-$@
