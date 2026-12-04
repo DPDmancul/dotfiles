@@ -12,7 +12,7 @@ Better integration of system with flakes
 ## Enable flakes
 
 ```nix "modules/system/flakes" +=
-nix.settings.experimental-features = "nix-command flakes";
+nix.settings.experimental-features = ["nix-command" "flakes"];
 ```
 
 ## Registries and Channels

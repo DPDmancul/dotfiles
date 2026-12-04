@@ -53,8 +53,8 @@ terminal = "kitty";
 ```nix "modules/home/i3" +=
 programs.rofi = {
   enable = true;
-  terminal = config.xsession.windowManager.i3.config.terminal;
-  extraConfig = {
+  settings = {
+    terminal = config.xsession.windowManager.i3.config.terminal;
     show-icons = true;
   };
   theme = with config.lib.formats.rasi; {
