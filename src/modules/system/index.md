@@ -100,6 +100,10 @@ fonts = {
 
 ## Optimise Nix store
 
+```nix "modules/system" +=
+nix.buildLogRetention = "30d";
+```
+
 Automatically de-duplicate for newer derivations
 
 ```nix "modules/system" +=
