@@ -127,6 +127,15 @@ Do syntax highlighting via treesitter
 ```nix "modules/home/nvim/editing-plugins" +=
 {
   plugin = nvim-treesitter.withAllGrammars;
+  type = "lua";
+  config = ''
+    vim.api.nvim_create_autocmd("FileType", {
+      group = vim.api.nvim_create_augroup("AutoTreesitter", { clear = true }),
+      callback = function(args)
+        pcall(vim.treesitter.start, args.buf)
+      end,
+    })
+  '';
 }
 ```
 
