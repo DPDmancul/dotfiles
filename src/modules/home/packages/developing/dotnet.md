@@ -21,6 +21,8 @@ in
     DOTNET_CLI_TELEMETRY_OPTOUT = 1;
   };
 
+  home.file.".local/share/dotnet-nix".source = "${dotnet-sdk}/share/dotnet";
+
   <<<modules/home/packages/developing/dotnet>>>
 }
 ```

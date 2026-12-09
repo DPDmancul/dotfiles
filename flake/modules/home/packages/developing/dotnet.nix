@@ -18,6 +18,8 @@ in
     DOTNET_CLI_TELEMETRY_OPTOUT = 1;
   };
 
+  home.file.".local/share/dotnet-nix".source = "${dotnet-sdk}/share/dotnet";
+
   # nvimLSP.csharp_ls = [];
   # home.sessionPath = [
   #   "${config.home.homeDirectory}/.dotnet/tools"
