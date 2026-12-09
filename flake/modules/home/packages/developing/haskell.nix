@@ -3,6 +3,7 @@
   home.packages = with pkgs; [
     (haskellPackages.ghcWithPackages (pkgs: with pkgs; [ cabal-install stack ]))
     haskell-language-server
+    haskellPackages.hoogle
   ];
   programs.neovim.plugins = with pkgs.vimPlugins; [
     {

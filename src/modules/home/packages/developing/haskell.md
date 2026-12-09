@@ -6,6 +6,7 @@
   home.packages = with pkgs; [
     (haskellPackages.ghcWithPackages (pkgs: with pkgs; [ cabal-install stack ]))
     haskell-language-server
+    haskellPackages.hoogle
   ];
   <<<modules/home/packages/developing/haskell>>>
 }
