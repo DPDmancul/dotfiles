@@ -10,6 +10,9 @@ install:
 test:
 	sudo nixos-rebuild test --flake .#
 
+repl:
+	sudo nixos-rebuild repl --flake .#
+
 update:
 	$(NIX) flake update
 
