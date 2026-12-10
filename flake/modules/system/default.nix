@@ -40,6 +40,8 @@
   users.mutableUsers = false;
   programs.dconf.enable = true;
   hardware.enableRedistributableFirmware = true;
+  boot.zswap.enable = config.swapDevices != [];
+  zramSwap.enable = config.swapDevices == [];
   time.timeZone = "Europe/Rome";
   fonts = {
     enableDefaultPackages = true;

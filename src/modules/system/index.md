@@ -74,6 +74,15 @@ Enable firmware
 hardware.enableRedistributableFirmware = true;
 ```
 
+## Swap
+
+Use Zswap if there is Swap, Zram otherwise
+
+```nix "modules/system" +=
+boot.zswap.enable = config.swapDevices != [];
+zramSwap.enable = config.swapDevices == [];
+```
+
 ## Timezone
 
 ```nix "modules/system" +=
