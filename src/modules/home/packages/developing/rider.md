@@ -5,7 +5,7 @@
 {
   home.packages = with pkgs; [
     mono
-    unfree.unstable.jetbrains.rider
+    unfree.unstable.rider
   ];
 
   <<<modules/home/packages/developing/rider>>>
