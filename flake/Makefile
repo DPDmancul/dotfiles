@@ -8,6 +8,9 @@ install:
 	sudo nixos-rebuild switch --flake .#
 
 test:
+	sudo nixos-rebuild boot --flake .#
+
+test:
 	sudo nixos-rebuild test --flake .#
 
 repl:

@@ -1,5 +1,5 @@
 .PHONY: all build doc clean
-.PHONY: install test repl update
+.PHONY: install test boot repl update
 
 TIMESTAMPS := .timestamps
 SRC := src
@@ -31,7 +31,7 @@ remove-tangled:
 .delegate-%: $(BUILD)/Makefile
 	@cd $(BUILD) && $(MAKE) $*
 
-install test repl: %: build .delegate-% ;
+install boot test repl: %: build .delegate-% ;
 update: update-claude .delegate-update ;
 
 .PHONY: update-claude
