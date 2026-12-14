@@ -17,9 +17,13 @@
         "*/.vim*.tmp"
         "*/.npm"
         "*/node_modules"
-        "${config.home.homeDirectory}/datos/.Trash-1000"
-        "${config.home.homeDirectory}/datos/Torrents"
-        "${config.home.homeDirectory}/datos/Scrivania/Videos"
+        "${config.home.homeDirectory}/.cache"
+        "${config.home.homeDirectory}/.local/share/docker"
+        "${config.home.homeDirectory}/.stack"
+        "${config.home.homeDirectory}/.cargo"
+        "${config.home.homeDirectory}/.wine"
+        "${config.home.homeDirectory}/Torrents"
+        "${config.home.homeDirectory}/Desktop/Videos"
       ];
       progress = true;
       statistics = true;
