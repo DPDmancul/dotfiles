@@ -45,6 +45,7 @@ in
       "${config.home.homeDirectory}/.wine"
       "${config.home.homeDirectory}/Torrents"
       "${config.home.homeDirectory}/Desktop/Videos"
+      "${config.home.homeDirectory}/Downloads"
     ];
     progress = true;
     statistics = true;
