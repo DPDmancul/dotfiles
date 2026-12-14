@@ -69,21 +69,6 @@ Better UI for LSP
 # }
 ```
 
-### LSP hints
-
-```nix "modules/home/nvim/lang-plugins" +=
-{
-  plugin = lsp_signature-nvim;
-  type = "lua";
-  config = ''require"lsp_signature".setup{}'';
-}
-# {
-#   plugin = virtual-types-nvim;
-#   type = "lua";
-#   config = '''';
-# }
-```
-
 ### Config LSP and completion
 
 ```nix "modules/home/nvim/lang-plugins" +=

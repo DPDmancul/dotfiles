@@ -36,16 +36,6 @@
       #   '';
       # }
       {
-        plugin = lsp_signature-nvim;
-        type = "lua";
-        config = ''require"lsp_signature".setup{}'';
-      }
-      # {
-      #   plugin = virtual-types-nvim;
-      #   type = "lua";
-      #   config = '''';
-      # }
-      {
         plugin = blink-cmp;
         type = "lua";
         config = ''

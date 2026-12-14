@@ -17,6 +17,10 @@
       tab_powerline_style = "slanted";
     };
     settings.confirm_os_window_close = -2;
+    settings = {
+      touch_scroll_multiplier = 0.5;
+      momentum_scroll = 0.0;
+    };
   };
   home.sessionVariables.NEWT_COLORS_FILE = pkgs.writeText "newt_colors"
     ''
