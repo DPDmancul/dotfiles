@@ -9,7 +9,7 @@
     location.excludeHomeManagerSymlinks = true;
     settings = {
       source_directories = [ config.home.homeDirectory ];
-      repositories = [ "${mntPoint}/home" ];
+      repositories = [ { path = "${mntPoint}/home"; } ];
       exclude_caches = true;
       exclude_patterns = [
         "/home/*/.cache"
