@@ -16,10 +16,8 @@
     openvpn_legacy = openvpn.override { openssl = openssl_legacy; };
   in
   [
-    #<<<PereWork/home/packages-packages>>>
     openvpn
     (writeScriptBin "openvpn_legacy" ''${openvpn_legacy}/bin/openvpn "$@"'')
-    openconnect gp-saml-gui
     remmina
     postgresql # TODO install only client
     # unfree.redisinsight
@@ -27,8 +25,9 @@
     unfree.postman
     bruno
     wireshark
-    # <<<PereWork/home/packages-packages>>>
+    openconnect
+    gpclient
   ];
 
-  #<<<PereWork/home/packages>>>
+  xdg.mimeApps.defaultApplications."x-scheme-handler/globalprotectcallback" = [ "gpgui.desktop" ];
 }
