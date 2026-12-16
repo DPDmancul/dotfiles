@@ -12,6 +12,7 @@
       set autoindent    " Use auto indent
       set breakindent   " Indent wrapped lines to match line start
       set virtualedit=block
+      packadd nvim.undotree
       set formatlistpat=^\\s*\\w\\+[.\)]\\s\\+\\\\|^\\s*[\\-\\+\\*]\\+\\s\\+
       set foldmethod=indent  " Set 'indent' folding method
       set nofoldenable       " Start with folds opened
@@ -21,22 +22,17 @@
       nnoremap <A-u> "=trim(system('uuidgen'))<cr>p
     '';
     plugins = with pkgs; with vimPlugins; [
-      editorconfig-nvim
       vim-sleuth
       {
         plugin = camelcasemotion;
         config = "let g:camelcasemotion_key = '\\'";
         type = "viml";
       }
-      (vimUtils.buildVimPlugin {
-        name = "vim-fanfingtastic";
-        src = fetchFromGitHub {
-          owner = "dahu";
-          repo = "vim-fanfingtastic";
-          rev = "6d0fea6dafbf3383dbab1463dbfb3b3d1b94b209";
-          sha256 = "wmiKxuNjazkOWFcuMvDJzdPp2HhDu8CNL0rxu+8hrKs=";
-        };
-      })
+      {
+        plugin = flash-nvim;
+        type = "lua";
+        config = "require'flash'.setup{}";
+      }
       {
         plugin = vim-suda;
         config = "let g:suda_smart_edit = 1";
@@ -75,7 +71,6 @@
       #   type = "lua";
       #   config = ''require"femaco".setup()'';
       # }
-      undotree
       (vimUtils.buildVimPlugin rec {
         name = "vim-xsampa";
         src = fetchFromGitHub {

@@ -22,12 +22,11 @@ set inccommand=nosplit        " incremental substitute preview
 
 ## Indentation
 
-1. Use `editorconfig` to set indentation
+1. Use `editorconfig` to set indentation (built-in support)
 1. If not, try detect used indentation with `sleuth`
 1. Fallback to two spaces
 
 ```nix "modules/home/nvim/editing-plugins" +=
-editorconfig-nvim
 vim-sleuth
 ```
 
@@ -71,15 +70,11 @@ require"mini.ai".setup()
 Use `f` and `t` across lines
 
 ```nix "modules/home/nvim/editing-plugins" +=
-(vimUtils.buildVimPlugin {
-  name = "vim-fanfingtastic";
-  src = fetchFromGitHub {
-    owner = "dahu";
-    repo = "vim-fanfingtastic";
-    rev = "6d0fea6dafbf3383dbab1463dbfb3b3d1b94b209";
-    sha256 = "wmiKxuNjazkOWFcuMvDJzdPp2HhDu8CNL0rxu+8hrKs=";
-  };
-})
+{
+  plugin = flash-nvim;
+  type = "lua";
+  config = "require'flash'.setup{}";
+}
 ```
 
 ## Edit with sudo
@@ -173,14 +168,14 @@ Open temporary buffer to edit code in Markdown
 
 Better undo exploring the tree of all changes
 
-```nix "modules/home/nvim/editing-plugins" +=
-undotree
+```vim "modules/home/nvim/editing-config" +=
+packadd nvim.undotree
 ```
 
 Add keymap
 
 ```lua "modules/home/nvim/keymap-keybind" +=
-{ "<leader>u", "<cmd>UndotreeToggle<cr>", desc = "Undo tree" },
+{ "<leader>u", "<cmd>Undotree<cr>", desc = "Undo tree" },
 ```
 
 ## *TODO* Format

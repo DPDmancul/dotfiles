@@ -31,7 +31,6 @@
     '';
     plugins = with pkgs; with vimPlugins; [
       plenary-nvim
-      nvim-web-devicons
       telescope-file-browser-nvim
       telescope-fzf-native-nvim
       telescope-symbols-nvim
@@ -57,6 +56,8 @@
         plugin = mini-nvim;
         type = "lua";
         config = ''
+          require"mini.icons".setup()
+          MiniIcons.mock_nvim_web_devicons()
           require"mini.indentscope".setup()
           require"mini.bufremove".setup()
           vim.api.nvim_create_user_command('Bdelete', function(args)

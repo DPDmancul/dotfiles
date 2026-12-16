@@ -36,7 +36,7 @@
             { "[B", "<cmd>BufferLineMovePrev<cr>", desc = "Move buffer left" },
             { "gb", "<cmd>BufferLinePick<cr>", desc = "Go to buffer" },
             { "gB", "<cmd>BufferLinePickClose<cr>", desc = "Close picked buffer" },
-            { "<leader>u", "<cmd>UndotreeToggle<cr>", desc = "Undo tree" },
+            { "<leader>u", "<cmd>Undotree<cr>", desc = "Undo tree" },
           }
         '';
       }
