@@ -7,6 +7,9 @@ NIX := nix --extra-experimental-features "nix-command flakes"
 install:
 	sudo nixos-rebuild switch --flake .#
 
+boot:
+	sudo nixos-rebuild boot --flake .#
+
 test:
 	sudo nixos-rebuild test --flake .#
 

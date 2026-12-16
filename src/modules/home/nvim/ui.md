@@ -40,7 +40,7 @@ set numberwidth=1   " Minimum number width
 Show relative numbers only when needed
 
 ```nix "modules/home/nvim/ui-plugins" +=
-vim-numbertoggle
+nvim-numbertoggle
 ```
 
 ## Indentation
@@ -64,7 +64,6 @@ set conceallevel=0 "2
 Use [JB](https://github.com/nickkadutskyi/jb.nvim) light theme.
 
 ```nix "modules/home/nvim/ui-plugins" +=
-lush-nvim
 {
   plugin = jb-nvim;
   config = ''
@@ -81,7 +80,6 @@ Use lualine as statusline, adding `lsp_progres`s and an indication on the
 indentation size and type.
 
 ```nix "modules/home/nvim/ui-plugins" +=
-lualine-lsp-progress
 {
   plugin = lualine-nvim;
   type = "lua";
@@ -118,7 +116,7 @@ require"lualine".setup {
         "filename",
         path = 1, -- relative
       },
-      "lsp_progress",
+      "lsp_status",
     },
     lualine_x = {
       "encoding",

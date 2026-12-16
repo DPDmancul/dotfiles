@@ -3,10 +3,19 @@
 ```nix modules/home/packages/developing/haskell.nix
 { config, pkgs, lib, ... }:
 {
-  home.packages = with pkgs; [
-    (haskellPackages.ghcWithPackages (pkgs: with pkgs; [ cabal-install stack ]))
-    haskell-language-server
-    haskellPackages.hoogle
+  home.packages = let
+    haskell = pkgs.haskellPackages;
+  in with pkgs; [
+    (haskell.ghcWithPackages (hpkgs: with hpkgs; [
+      cabal-install
+      stack
+    ]))
+    (haskell-language-server.override {
+      supportedGhcVersions = [
+        (lib.strings.replaceStrings [ "." ] [ "" ] (lib.versions.majorMinor haskell.ghc.version))
+        "9103" # stackage version
+      ];
+    })
   ];
   <<<modules/home/packages/developing/haskell>>>
 }

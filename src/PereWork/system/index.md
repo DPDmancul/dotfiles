@@ -7,8 +7,8 @@
     common-pc-laptop
     common-pc-laptop-ssd
     # lenovo-thinkpad-p16s-intel-gen3:
-    common-cpu-intel#-arrow-lake
-    common-gpu-intel#-arrow-lake
+    common-cpu-intel#-meteor-lake
+    common-gpu-intel#-meteor-lake
   ] ++ [
     /${modules}/system
     ./hardware-configuration.nix
@@ -17,6 +17,8 @@
     ./users.nix
     ./autorandr.nix
   ];
+
+  hardware.intelgpu.vaapiDriver = "intel-media-driver"; # for intel meteor lake
 
   <<<PereWork/system>>>
 }

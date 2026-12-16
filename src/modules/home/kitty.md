@@ -95,6 +95,15 @@ Ask before closing only if there are at least two **active** tabs opened
 settings.confirm_os_window_close = -2;
 ```
 
+## Touchpad
+
+```nix "modules/home/kitty-config" +=
+settings = {
+  touch_scroll_multiplier = 0.5;
+  momentum_scroll = 0.0;
+};
+```
+
 # Default terminal
 
 Force the usage of kitty as neovim terminal

@@ -1,5 +1,5 @@
 .PHONY: all build doc clean
-.PHONY: install test repl update
+.PHONY: install test boot repl update
 
 TIMESTAMPS := .timestamps
 SRC := src
@@ -31,13 +31,13 @@ remove-tangled:
 .delegate-%: $(BUILD)/Makefile
 	@cd $(BUILD) && $(MAKE) $*
 
-install test repl: %: build .delegate-% ;
+install boot test repl: %: build .delegate-% ;
 update: update-claude .delegate-update ;
 
 .PHONY: update-claude
 update-claude:
 	BASE_URL="https://downloads.claude.ai/claude-code-releases"; \
-		curl -fsSL "$$BASE_URL/$$(curl -fsSL "$$BASE_URL/latest")/manifest.json" --output assets/claude-code.json
+		curl -fsSL "$$BASE_URL/$$(curl -fsSL "$$BASE_URL/latest")/manifest.zst.json" --output assets/claude-code.json
 
 .DEFAULT:
 	@$(MAKE) .delegate-$@

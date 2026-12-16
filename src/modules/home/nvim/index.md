@@ -19,7 +19,6 @@
     '';
     plugins = with pkgs; with vimPlugins; [
       plenary-nvim
-      nvim-web-devicons
       <<<modules/home/nvim-plugins>>>
     ];
     withRuby = false;
@@ -158,6 +157,8 @@ A collection of small useful plugins
   plugin = mini-nvim;
   type = "lua";
   config = ''
+    require"mini.icons".setup()
+    MiniIcons.mock_nvim_web_devicons()
     <<<mini-nvim>>>
   '';
 }
