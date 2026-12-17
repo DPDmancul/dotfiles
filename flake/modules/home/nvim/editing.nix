@@ -12,7 +12,7 @@
       set autoindent    " Use auto indent
       set breakindent   " Indent wrapped lines to match line start
       set virtualedit=block
-      packadd nvim.undotree
+      packadd! nvim.undotree
       set formatlistpat=^\\s*\\w\\+[.\)]\\s\\+\\\\|^\\s*[\\-\\+\\*]\\+\\s\\+
       set foldmethod=indent  " Set 'indent' folding method
       set nofoldenable       " Start with folds opened

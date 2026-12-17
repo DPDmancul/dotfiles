@@ -169,7 +169,7 @@ Open temporary buffer to edit code in Markdown
 Better undo exploring the tree of all changes
 
 ```vim "modules/home/nvim/editing-config" +=
-packadd nvim.undotree
+packadd! nvim.undotree
 ```
 
 Add keymap
