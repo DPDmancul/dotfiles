@@ -42,6 +42,11 @@ vim-pandoc-syntax
 #   });
 # }
 ```
+## Debugger
+
+```vim "modules/home/nvim/lang-config" +=
+packadd! termdebug
+```
 
 ## LSP
 

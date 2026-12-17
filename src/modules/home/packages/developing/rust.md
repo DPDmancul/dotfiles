@@ -9,7 +9,6 @@
 
   home.packages = with pkgs; [
     cargo rustc clippy rustfmt
-    gdb
   ];
   <<<modules/home/packages/developing/rust>>>
 }

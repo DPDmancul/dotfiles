@@ -6,7 +6,6 @@
 
   home.packages = with pkgs; [
     cargo rustc clippy rustfmt
-    gdb
   ];
   nvimLSP.rust_analyzer = pkgs.rust-analyzer;
 }

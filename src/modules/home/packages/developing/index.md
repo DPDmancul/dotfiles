@@ -11,6 +11,12 @@
 }
 ```
 
+## Debugger
+
+```nix "modules/home/packages/developing/default-packages" +=
+gdb
+```
+
 ## Ghidra
 
 Tool for decompiling shared objects to C and inspect compiler optimizations

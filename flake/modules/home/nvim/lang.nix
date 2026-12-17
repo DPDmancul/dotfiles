@@ -5,6 +5,7 @@
       augroup filetypedetect
         autocmd BufNew,BufNewFile,BufRead *.env :setfiletype dotenv
       augroup END
+      packadd! termdebug
       set completeopt=menuone,noselect
     '';
     plugins = with pkgs; with vimPlugins; [
