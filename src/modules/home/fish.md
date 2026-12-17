@@ -101,7 +101,7 @@ shellAliases = {
   nix-fish = "nix-shell --run fish";
   mkcd = ''mkdir -p "$argv"; and cd'';
   # cat = "bat";
-  dc = "docker-compose";
+  dc = "docker compose";
 };
 ```
 
