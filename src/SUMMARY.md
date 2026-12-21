@@ -29,6 +29,7 @@
     - [Terminal and shell]()
       - [Kitty (terminal emulator)](./modules/home/kitty.md)
       - [Fish (shell)](./modules/home/fish.md)
+      - [Brush (shell)](./modules/home/brush.md)
       - [Starship](./modules/home/starship.md)
       - [fzf](./modules/home/fzf.md)
       - [bat](./modules/home/bat.md)

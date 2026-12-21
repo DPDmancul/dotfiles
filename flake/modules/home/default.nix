@@ -3,6 +3,7 @@
   imports = [
     ./kitty.nix
     ./fish.nix
+    ./brush.nix
     ./fzf.nix
     ./bat.nix
     ./zoxide.nix
