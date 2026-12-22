@@ -1,4 +1,8 @@
 { config, pkgs, lib, ... }:
+let
+  inherit (config.programs.claude-code) configDir;
+  jsonSettings = "${configDir}/settings.json";
+in
 {
   programs.claude-code = {
     enable = true;
@@ -28,6 +32,8 @@
           repo = "ayghri/i-have-adhd";
         };
       };
+      enabledPlugins."vidim-common@vidim" = false;
+      enabledPlugins."vidim-be@vidim" = false;
     };
     context = ''
       # Environment: NixOS
@@ -49,23 +55,32 @@
     '';
   };
 
-  home =
-    let
-      inherit (config.programs.claude-code) configDir;
-      settings = "${configDir}/settings.json";
-      nixSettings = config.home.file.${settings}.source;
-    in {
-      file.${settings}.enable = lib.mkForce false;
+  home.file.${jsonSettings}.enable = lib.mkForce false;
+  home.activation.claudeSettings = let
+      nixSettings = config.home.file.${jsonSettings}.source;
+    in
+    lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+      mkdir -p "${configDir}"
 
-      activation.claudeSettings = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-        mkdir -p "${configDir}"
+      if [ -f "${jsonSettings}" ]; then
+        ${pkgs.jq}/bin/jq -s '.[0] * .[1]' "${jsonSettings}" ${nixSettings} > "${jsonSettings}.tmp" \
+          && mv "${jsonSettings}.tmp" "${jsonSettings}"
+      else
+        install -m 644 ${nixSettings} "${jsonSettings}"
+      fi
+    '';
+  home.activation.claudeVidimPlugins = lib.hm.dag.entryBetween [ "claudeSettings" ] [ "writeBoundary" ] ''
+    for plugin in vidim-common vidim-be; do
+      ${pkgs.jq}/bin/jq -e --arg id "$plugin@vidim" \
+        '.plugins[$id] // [] | any(.scope == "user")' \
+        "${configDir}/plugins/installed_plugins.json" > /dev/null 2>&1 && continue
 
-        if [ -f "${settings}" ]; then
-          ${pkgs.jq}/bin/jq -s '.[0] * .[1]' "${settings}" ${nixSettings} > "${settings}.tmp" \
-            && mv "${settings}.tmp" "${settings}"
-        else
-          install -m 644 ${nixSettings} "${settings}"
-        fi
-      '';
-    };
+      PATH="${lib.makeBinPath [ pkgs.git pkgs.openssh ]}:$PATH" \
+      GIT_SSH_COMMAND="ssh -o BatchMode=yes -o ConnectTimeout=10" \
+        ${pkgs.coreutils}/bin/timeout 60 ${lib.getExe config.programs.claude-code.finalPackage} \
+        plugin install "$plugin" --scope user \
+        --marketplace git@git.mvlabs.it:vidim/experimental/vidim-claude-plugins.git \
+        < /dev/null || echo -e "\e[1;35mwarning:\e[0m Could not install $plugin, retry with a rebuild"
+    done
+  '';
 }
