@@ -1,21 +1,16 @@
 # Fish
 
-```nix modules/home/fish.nix
-{ config, pkgs, lib, ... }:
+```nix modules/home/shell/fish.nix
+{ config, nixosConfig, pkgs, lib, ... }:
 {
-  imports = [
-    ./starship.nix
-  ];
-
   programs.fish = {
-    enable = true;
+    enable = nixosConfig.programs.fish.enable;
     plugins = [
-      <<<modules/home/fish-plugins>>>
+      <<<modules/home/shell/fish-plugins>>>
     ];
     interactiveShellInit = ''
-      <<<modules/home/fish-init>>>
+      <<<modules/home/shell/fish-init>>>
     '';
-    <<<modules/home/fish-config>>>
   };
 }
 ```
@@ -24,13 +19,13 @@
 
 Use the same movements of vi, vim and neovim
 
-```fish "modules/home/fish-init" +=
+```fish "modules/home/shell/fish-init" +=
 fish_vi_key_bindings
 ```
 
 Change the cursor based on the mode
 
-```fish "modules/home/fish-init" +=
+```fish "modules/home/shell/fish-init" +=
 set fish_cursor_default block blink
 set fish_cursor_insert line blink
 set fish_cursor_replace_one underscore blink
@@ -42,7 +37,7 @@ set fish_cursor_replace_one underscore blink
 
 Use JB light syntax colors.
 
-```fish "modules/home/fish-init" +=
+```fish "modules/home/shell/fish-init" +=
 set -g fish_color_normal 080808
 set -g fish_color_command 00627A
 set -g fish_color_keyword 0033B3
@@ -67,7 +62,7 @@ set -g fish_pager_color_progress 6C707E
 
 #### Colored manpages
 
-```nix "modules/home/fish-plugins" +=
+```nix "modules/home/shell/fish-plugins" +=
 {
   name = "fish-colored-man";
   src = pkgs.fetchFromGitHub {
@@ -81,28 +76,11 @@ set -g fish_pager_color_progress 6C707E
 
 Color scheme
 
-```fish "modules/home/fish-init" +=
+```fish "modules/home/shell/fish-init" +=
 set -g man_blink -o red
 set -g man_bold -o green
 set -g man_standout -b cyan black
 set -g man_underline -o yellow
-```
-
-## Aliases
-
-```nix "modules/home/fish-config" +=
-shellAliases = {
-  df = "df -h"; # Human-readable sizes
-  free = "free -h"; # Human-readable sizes
-  gitu = "git add . && git commit && git push";
-  nv = "nvim";
-  mk = "make";
-  lg = "lazygit";
-  nix-fish = "nix-shell --run fish";
-  mkcd = ''mkdir -p "$argv"; and cd'';
-  # cat = "bat";
-  dc = "docker compose";
-};
 ```
 
 ## Prompt
@@ -115,7 +93,7 @@ Print a greeting message when shell is started, reporting
 - Kernel version
 - OS and distribution
 
-```fish "modules/home/fish-init" +=
+```fish "modules/home/shell/fish-init" +=
 set DISTRIBUTION (cat /etc/os-release | grep PRETTY | sed 's/PRETTY_NAME="\(.*\)"/\1/')
 set fish_greeting  (set_color green)$USER@(uname -n) (set_color yellow)(uname -srm) (set_color cyan)(uname -o) $DISTRIBUTION
 ```

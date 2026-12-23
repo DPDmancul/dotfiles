@@ -2,13 +2,13 @@
 
 Use starship to manage the prompt
 
-```nix modules/home/starship.nix
+```nix modules/home/shell/starship.nix
 { config, pkgs, lib, ... }:
 {
   programs.starship = {
     enable = true;
     settings = {
-      <<<modules/home/starship-config>>>
+      <<<modules/home/shell/starship-config>>>
     };
   };
 }
@@ -16,7 +16,7 @@ Use starship to manage the prompt
 
 ## Prompt format
 
-```nix "modules/home/starship-config" +=
+```nix "modules/home/shell/starship-config" +=
 format = "╭─$all╰─$jobs$character";
 right_format = "$status";
 ```
@@ -25,7 +25,7 @@ right_format = "$status";
 
 Replace `~` with an emoji.
 
-```nix "modules/home/starship-config" +=
+```nix "modules/home/shell/starship-config" +=
 directory.home_symbol = "🏠"; # Nerd font variant: 
 ```
 
@@ -33,7 +33,7 @@ directory.home_symbol = "🏠"; # Nerd font variant: 
 
 Display status of previous failed command with a symbol and a small description
 
-```nix "modules/home/starship-config" +=
+```nix "modules/home/shell/starship-config" +=
 status = {
   disabled = false;
   map_symbol = true;

@@ -2,9 +2,7 @@
 {
   imports = [
     ./kitty.nix
-    ./fish.nix
-    ./brush.nix
-    ./fzf.nix
+    ./shell
     ./bat.nix
     ./zoxide.nix
     ./nvim

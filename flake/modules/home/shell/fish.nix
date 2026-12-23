@@ -1,11 +1,7 @@
-{ config, pkgs, lib, ... }:
+{ config, nixosConfig, pkgs, lib, ... }:
 {
-  imports = [
-    ./starship.nix
-  ];
-
   programs.fish = {
-    enable = true;
+    enable = nixosConfig.programs.fish.enable;
     plugins = [
       {
         name = "fish-colored-man";
@@ -49,17 +45,5 @@
       set DISTRIBUTION (cat /etc/os-release | grep PRETTY | sed 's/PRETTY_NAME="\(.*\)"/\1/')
       set fish_greeting  (set_color green)$USER@(uname -n) (set_color yellow)(uname -srm) (set_color cyan)(uname -o) $DISTRIBUTION
     '';
-    shellAliases = {
-      df = "df -h"; # Human-readable sizes
-      free = "free -h"; # Human-readable sizes
-      gitu = "git add . && git commit && git push";
-      nv = "nvim";
-      mk = "make";
-      lg = "lazygit";
-      nix-fish = "nix-shell --run fish";
-      mkcd = ''mkdir -p "$argv"; and cd'';
-      # cat = "bat";
-      dc = "docker compose";
-    };
   };
 }
