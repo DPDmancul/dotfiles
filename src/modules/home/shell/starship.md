@@ -17,7 +17,7 @@ Use starship to manage the prompt
 ## Prompt format
 
 ```nix "modules/home/shell/starship-config" +=
-format = "╭─$all╰─$jobs$character";
+format = "╭─$all╰─$jobs$shell$character";
 right_format = "$status";
 ```
 
@@ -40,3 +40,20 @@ status = {
 };
 ```
 
+## Show shell
+
+```nix "modules/home/shell/starship-config" +=
+shell = {
+  disabled = false;
+  style = "bold cyan";
+  bash_indicator = "";
+  zsh_indicator = "";
+  fish_indicator = "󰈺";
+  nu_indicator = "󰟆";
+  powershell_indicator = "󰨊";
+};
+```
+
+## Shell level
+
+TODO
