@@ -5,7 +5,6 @@
 {
   programs.bash = {
     enable = nixosConfig.programs.bash.enable;
-    enableCompletion = true;
     initExtra = ''
       <<<modules/home/shell/bash-init>>>
     '';
@@ -14,9 +13,11 @@
 }
 ```
 
-## Vi mode
+## Completion
 
-TODO
+```nix "modules/home/shell/bash-config" +=
+enableCompletion = true;
+```
 
 ## History
 
