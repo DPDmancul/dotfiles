@@ -14,7 +14,7 @@
         disabled = false;
         style = "bold cyan";
         bash_indicator = "";
-        zsh_indicator = "";
+        zsh_indicator = "󰬡";
         fish_indicator = "󰈺";
         nu_indicator = "󰟆";
         powershell_indicator = "󰨊";

@@ -30,6 +30,7 @@
       - [Kitty (terminal emulator)](./modules/home/kitty.md)
       - [Shell](./modules/home/shell/index.md)
         - [Bash](./modules/home/shell/bash.md)
+        - [Zsh](./modules/home/shell/zsh.md)
         - [Fish](./modules/home/shell/fish.md)
         - [Starship](./modules/home/shell/starship.md)
       - [fzf](./modules/home/fzf.md)

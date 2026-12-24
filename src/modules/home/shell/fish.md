@@ -85,7 +85,7 @@ set -g man_underline -o yellow
 
 ## Prompt
 
-### Welcome prompot
+### Welcome prompt
 
 Print a greeting message when shell is started, reporting 
 

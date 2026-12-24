@@ -2,6 +2,7 @@
 {
   imports = [
     ./bash.nix
+    ./zsh.nix
     ./fish.nix
     ./starship.nix
   ];
@@ -13,7 +14,6 @@
     nv = "nvim";
     mk = "make";
     lg = "lazygit";
-    nix-fish = "nix-shell --run fish";
     mkcd = ''mkdir -p "$argv"; and cd'';
     # cat = "bat";
     dc = "docker compose";

@@ -29,11 +29,10 @@ environment.sessionVariables = {
 
 ### Shell
 
-Use fish as default shell
-
 ```nix "modules/system/packages" +=
+programs.zsh.enable = true;
 programs.fish.enable = true;
-users.defaultUserShell = pkgs.fish;
+users.defaultUserShell = pkgs.zsh;
 ```
 
 #### Task manager
